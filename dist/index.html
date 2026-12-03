@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a211f">
+<meta name="description" content="Un pueblo bajo la nieve, 24 casitas iluminadas y una sorpresa para cada día de diciembre.">
+<title>24 días para recordarte cuánto te amo</title>
+<link rel="preload" href="assets/noche.webp" as="image">
+<link rel="stylesheet" href="assets/pueblo.css">
+<link rel="stylesheet" href="assets/viaje.css?v=15">
+<link rel="stylesheet" href="assets/carta.css?v=18">
+<link rel="stylesheet" href="assets/pergamino.css?v=2">
+<link rel="modulepreload" href="assets/village-world.js?v=15">
+<link rel="modulepreload" href="assets/three.module.min.js">
+<script src="assets/pueblo.js?v=18" type="module"></script>
+</head>
+<body>
+<audio id="ambience" src="assets/musica-del-pueblo.mp3" preload="auto" loop></audio>
+<main id="mundo">
+ <section class="hero" aria-labelledby="titulo">
+   <img class="hero-art" src="assets/noche.webp" alt="" fetchpriority="high" width="1536" height="1024">
+   <div class="hero-shade"></div><div class="snow" aria-hidden="true"></div>
+   <div class="top"><span class="mark"><span aria-hidden="true">✦</span> DICIEMBRE · 01–24</span><button class="sound" id="sound" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> <span id="soundText">Activar música</span></button></div>
+   <div class="hero-copy">
+    <p class="kicker"><span></span> Una Navidad para nosotros <span></span></p>
+    <h1 id="titulo">24 días para recordarte<br><em>cuánto te amo.</em></h1>
+    <p class="intro">Cada casita guarda una pequeña forma de decirte «te quiero».</p>
+   </div>
+   <div class="hero-foot"><button type="button" class="gold hero-cta" id="enter" aria-haspopup="dialog" aria-controls="introScroll" disabled>Abrir el pergamino</button></div>
+ </section>
+</main>
+<section id="pueblo" class="village" aria-labelledby="townTitle" aria-hidden="true" inert>
+ <div id="view" class="view"><div id="markers"></div></div>
+ <div class="vignette" aria-hidden="true"></div>
+ <header class="town-hud">
+  <div class="hud-top">
+   <button class="glass" id="cover" type="button" aria-label="Volver a la portada">‹ <span>Portada</span></button>
+   <div class="town-title"><p>EL PUEBLO DE ADVIENTO</p><h2 id="townTitle">Nuestro diciembre</h2></div>
+   <button class="glass" id="townSound" type="button" aria-label="Activar música" aria-pressed="false">♫</button>
+  </div>
+  <div class="hud-progress"><span id="count" aria-live="polite">0 de 24 abiertas</span><progress id="progress" aria-label="Casitas abiertas" max="24" value="0"></progress></div>
+ </header>
+ <footer class="walk-controls" aria-label="Navegar el pueblo">
+  <div class="walk-main">
+   <button class="glass" id="dayIndex" type="button"><span aria-hidden="true">✦</span> Los días</button>
+  </div>
+ </footer>
+</section>
+<div id="flash" class="flash" aria-hidden="true"></div>
+<dialog id="introScroll" aria-labelledby="scrollTitle" aria-describedby="scrollMessage">
+ <article class="parchment">
+   <button type="button" class="parchment-close" id="closeScroll" aria-label="Cerrar pergamino">×</button>
+  <div class="parchment-paper">
+   <div class="parchment-ornament" aria-hidden="true"><span>✦</span></div>
+   <p class="parchment-eyebrow">Nuestro diciembre</p>
+   <h2 id="scrollTitle" tabindex="-1" autofocus>Antes de entrar…</h2>
+   <p id="scrollMessage">Mi amor, este calendario de Adviento lo hice yo, tu mapuchito, pensando en ti. No hay nada de valor monetario. Cada casita guarda un recuerdo, unas palabras o un ratito para nosotros. Todo está hecho con mucho amor. Te amo.</p>
+   <button type="button" class="gold parchment-continue" id="enterTown" aria-controls="pueblo">Entrar al pueblo</button>
+  </div>
+  <span class="parchment-roll parchment-roll-top" aria-hidden="true"></span>
+  <span class="parchment-roll parchment-roll-bottom" aria-hidden="true"></span>
+ </article>
+</dialog>
+<dialog id="daysDialog" aria-labelledby="daysTitle">
+ <article class="gift index-paper">
+  <button id="closeDays" class="close" type="button" aria-label="Cerrar índice" autofocus>×</button>
+  <p class="gift-day">Un diciembre para nosotros</p>
+  <h2 id="daysTitle">Las 24 casitas</h2>
+  <p>Elige un día y la cámara te llevará a su puerta.</p>
+  <div id="dayButtons" class="day-buttons"></div>
+ </article>
+</dialog>
+<dialog id="overlay" aria-labelledby="giftTitle">
+ <article class="gift" id="gift">
+  <button id="close" class="close" type="button" aria-label="Cerrar sorpresa" autofocus>×</button>
+  <div class="envelope-intro" id="envelopeIntro" hidden>
+   <p class="gift-day" id="envelopeDate">1 de diciembre</p>
+   <h2 id="envelopeHeading">Para ti, mi amor</h2>
+   <button type="button" id="envelopeOpen" class="envelope-open">
+    <span class="envelope-art" aria-hidden="true">
+     <span class="envelope-back"></span>
+     <span class="envelope-note"><span>Para ti</span><span>✦</span></span>
+     <span class="envelope-pocket"></span>
+     <span class="envelope-flap"></span>
+     <span class="envelope-wax">♡</span>
+    </span>
+    <span class="gold envelope-cta">Abrir el sobre</span>
+   </button>
+  </div>
+  <div class="box-intro" id="photoBoxIntro" hidden>
+   <p class="gift-day" id="boxDate">2 de diciembre</p>
+   <h2 id="photoBoxHeading">Un recuerdo de Tacna</h2>
+   <button type="button" id="photoBoxOpen" class="envelope-open box-open">
+    <span class="present-art" aria-hidden="true">
+     <span class="present-inside"></span>
+     <span class="present-print"><img src="assets/recuerdo-tacna.jpg" alt="" width="719" height="1280" loading="lazy"></span>
+     <span class="present-print present-note"><span>♡</span><span>Para ti</span></span>
+     <span class="present-front"></span>
+     <span class="present-lid"><span class="present-bow"><i></i><i></i><i></i></span></span>
+     <span class="present-spark s1">✦</span><span class="present-spark s2">✧</span><span class="present-spark s3">✦</span>
+    </span>
+    <span class="gold envelope-cta">Abrir la caja</span>
+   </button>
+  </div>
+  <div id="giftLetter">
+  <div class="gift-seal" id="giftIcon" aria-hidden="true"></div>
+  <p class="gift-day" id="day"></p>
+  <h2 id="giftTitle" tabindex="-1"></h2>
+  <div class="gift-rule" aria-hidden="true">✦</div>
+  <p id="giftText"></p>
+  <div id="giftExtra"></div>
+  <button id="back" class="gold" type="button">Volver al pueblo</button>
+  <p class="gift-signature">Siempre contigo.</p>
+  </div>
+ </article>
+</dialog>
+<p id="status" role="status" class="sr-only"></p>
+<noscript>Activa JavaScript para abrir las casitas y descubrir las sorpresas.</noscript>
+</body></html>
