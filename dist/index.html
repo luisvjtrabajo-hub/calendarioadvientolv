@@ -17,6 +17,33 @@
 </head>
 <body>
 <audio id="ambience" src="assets/musica-del-pueblo.mp3" preload="auto" loop></audio>
+<script>
+(() => {
+  const music = document.getElementById('ambience');
+  const enabled = () => {
+    try { return localStorage.getItem('adviento-music-v1') !== 'off'; }
+    catch { return true; }
+  };
+  const start = () => {
+    if (!enabled() || !music.paused) return;
+    const gift = document.getElementById('overlay');
+    if (gift?.open && gift.querySelector('audio[src],video[src]')) return;
+    music.play().catch(() => {});
+  };
+  const startAfterGesture = event => {
+    if (!event.isTrusted || event.repeat || event.target.closest?.('#sound,#townSound')) return;
+    start();
+  };
+  document.addEventListener('click', startAfterGesture, true);
+  document.addEventListener('keydown', startAfterGesture, true);
+  music.addEventListener('playing', () => {
+    document.removeEventListener('click', startAfterGesture, true);
+    document.removeEventListener('keydown', startAfterGesture, true);
+  }, {once:true});
+  // Intenta reproducir ya, antes de cargar el mundo 3D.
+  start();
+})();
+</script>
 <main id="mundo">
  <section class="hero" aria-labelledby="titulo">
    <img class="hero-art" src="assets/noche.webp" alt="" fetchpriority="high" width="1536" height="1024">
