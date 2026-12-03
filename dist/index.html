@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="assets/pueblo.css">
 <link rel="stylesheet" href="assets/viaje.css?v=15">
 <link rel="stylesheet" href="assets/carta.css?v=18">
-<link rel="stylesheet" href="assets/pergamino.css?v=2">
+<link rel="stylesheet" href="assets/pergamino.css?v=3">
 <link rel="modulepreload" href="assets/village-world.js?v=15">
 <link rel="modulepreload" href="assets/three.module.min.js">
-<script src="assets/pueblo.js?v=18" type="module"></script>
+<script src="assets/pueblo.js?v=19" type="module"></script>
 </head>
 <body>
 <audio id="ambience" src="assets/musica-del-pueblo.mp3" preload="auto" loop></audio>
@@ -31,7 +31,7 @@
     music.play().catch(() => {});
   };
   const startAfterGesture = event => {
-    if (!event.isTrusted || event.repeat || event.target.closest?.('#sound,#townSound')) return;
+    if (!event.isTrusted || event.repeat || event.target.closest?.('#sound,#townSound,#enter,#parchmentSound')) return;
     start();
   };
   document.addEventListener('click', startAfterGesture, true);
@@ -84,6 +84,7 @@
    <h2 id="scrollTitle" tabindex="-1" autofocus>Antes de entrar…</h2>
    <p id="scrollMessage">Mi amor, este calendario de Adviento lo hice yo, tu mapuchito, pensando en ti. No hay nada de valor monetario. Cada casita guarda un recuerdo, unas palabras o un ratito para nosotros. Todo está hecho con mucho amor. Te amo.</p>
    <button type="button" class="gold parchment-continue" id="enterTown" aria-controls="pueblo">Entrar al pueblo</button>
+   <button type="button" class="parchment-sound" id="parchmentSound" hidden><span aria-hidden="true">♫</span> Activar música</button>
   </div>
   <span class="parchment-roll parchment-roll-top" aria-hidden="true"></span>
   <span class="parchment-roll parchment-roll-bottom" aria-hidden="true"></span>

@@ -74,3 +74,7 @@
 @media(prefers-reduced-motion:reduce){
   #introScroll[open] .parchment-paper,#introScroll[open] .parchment-roll,#introScroll[open] .parchment-paper>*{animation:none}
 }
+
+.parchment-sound{display:block;margin:.38rem auto 0;min-height:44px;padding:.25rem .7rem;border:0;background:transparent;color:#67412c;text-decoration:underline;text-underline-offset:.2em;font:600 .88rem/1.2 var(--sans);cursor:pointer}
+.parchment-sound[hidden]{display:none}
+.parchment-sound:focus-visible{outline:2px solid #5e3620;outline-offset:2px;border-radius:.3rem}

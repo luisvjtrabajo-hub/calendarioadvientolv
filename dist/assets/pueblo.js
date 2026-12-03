@@ -158,7 +158,7 @@ function chime(){
  });
  }catch{}
 }
-const ambience=$('ambience');
+const ambience=$('ambience'),parchmentSound=$('parchmentSound');
 let musicWanted=true, giftHasMedia=false;
 try{musicWanted=localStorage.getItem('adviento-music-v1')!=='off'}catch{}
 function musicControls(){
@@ -167,21 +167,25 @@ function musicControls(){
  for(const id of ['sound','townSound'])$(id).setAttribute('aria-pressed',String(active));
  $('townSound').setAttribute('aria-label',active?'Pausar música':'Activar música');
  $('soundText').textContent=active?'Música activa':'Activar música';
+ parchmentSound.hidden=active;
 }
-function syncMusic(){
+function syncMusic(fromButton=false){
  if(!musicWanted||giftHasMedia){ambience.pause();musicControls();return;}
- if(!ambience.paused){musicControls();return;}
+ if(!ambience.paused&&!fromButton){musicControls();return;}
  ambience.play().then(()=>{
   // A gift can open while the audio starts loading.
   if(giftHasMedia||!musicWanted)ambience.pause();
   musicControls();
  }).catch(musicControls);
 }
-function toggleSound(){
- musicWanted=ambience.paused;
- try{localStorage.setItem('adviento-music-v1',musicWanted?'on':'off')}catch{}
- syncMusic();
+function setMusicFromButton(enabled){
+ musicWanted=enabled;
+ // Reproduce directamente desde el gesto, también en navegadores integrados.
+ syncMusic(true);
+ try{localStorage.setItem('adviento-music-v1',enabled?'on':'off')}catch{}
 }
+function toggleSound(){setMusicFromButton(ambience.paused)}
+parchmentSound.addEventListener('click',()=>setMusicFromButton(true));
 ['playing','pause','error'].forEach(event=>ambience.addEventListener(event,musicControls));
 ['sound','townSound'].forEach(x=>$(x).addEventListener('click',toggleSound));
 musicControls();
@@ -214,7 +218,7 @@ function returnHome(){
 const introScroll=$('introScroll');
 enterBtn.addEventListener('click',()=>{
  if(state.transition||state.inTown||introScroll.open)return;
- syncMusic();
+ setMusicFromButton(true);
  introScroll.showModal();
  introScroll.scrollTop=0;
 });
